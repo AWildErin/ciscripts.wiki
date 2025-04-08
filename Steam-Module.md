@@ -26,11 +26,11 @@ return_code, build_id = steam.run_app_build(path_to_vdf, desc_for_build)
 #### Authentication
 To authenticate with the SteamAPI, you only need to run this once. It is recommended a Publisher/Partner key be used, as then various Partner only end points can be used (such as SetBuildLive).
 ```py
-
+steamapi = ci.SteamAPI(steam_partner_api_key)
 ```
 
 #### SetBuildLive
-One caveat with SetBuildLive, is that any PUBLIC branch requires manual intervention via the Steam mobile app to approve the build. This will also happen if an approved user id is supplied to the function regardless of the branches private status.
+One caveat with SetBuildLive, is that any PUBLIC branch requires manual intervention via the Steam mobile app to approve the build. This will also happen if an approved user id is supplied to the function, regardless of the branch's private status.
 ```py
 steamapi.set_build_live(steam_app_id, steam_branch, build_id, approver_steam_id=steam_approver_id)
 ```
